@@ -1,0 +1,30 @@
+[
+  {
+    "id": "interactive-portfolio",
+    "title": "Interactive portfolio",
+    "detail": "Room-based storytelling, animation and a distinctive visual identity.",
+    "uz": { "title": "Interaktiv portfolio", "detail": "Xonalar orqali hikoya qilish, animatsiya va o‘ziga xos vizual uslub." },
+    "ru": { "title": "Интерактивное портфолио", "detail": "История через комнаты, анимация и выразительный визуальный стиль." }
+  },
+  {
+    "id": "business-site",
+    "title": "Business website",
+    "detail": "A clear home for your brand, services and enquiries.",
+    "uz": { "title": "Biznes sayti", "detail": "Brendingiz, xizmatlaringiz va mijozlar bilan aloqa uchun qulay sayt." },
+    "ru": { "title": "Сайт для бизнеса", "detail": "Понятный сайт о вашем бренде и услугах с формой для обращений." }
+  },
+  {
+    "id": "online-store",
+    "title": "Online store",
+    "detail": "A catalogue, shopping cart and checkout experience.",
+    "uz": { "title": "Onlayn do‘kon", "detail": "Mahsulotlar katalogi, savat va buyurtmani rasmiylashtirish." },
+    "ru": { "title": "Интернет-магазин", "detail": "Каталог товаров, корзина и оформление заказа." }
+  },
+  {
+    "id": "custom-project",
+    "title": "Something custom",
+    "detail": "A creative microsite or an interactive web app.",
+    "uz": { "title": "Maxsus loyiha", "detail": "Kreativ kichik sayt yoki interaktiv veb-ilova." },
+    "ru": { "title": "Проект на заказ", "detail": "Креативный мини-сайт или интерактивное веб-приложение." }
+  }
+]

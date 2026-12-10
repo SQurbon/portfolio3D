@@ -1,0 +1,406 @@
+.spatial-work {
+  --corridor-ink: #fcf0d9;
+  --corridor-muted: #ead6bb;
+  --corridor-glow: #f6cf92;
+  --corridor-ganch: url("/corridor/ganch.webp");
+  --corridor-koshin: url("/corridor/koshin.webp");
+  --corridor-runner: url("/corridor/runner.webp");
+  --corridor-timber: url("/corridor/timber.webp");
+  color: var(--corridor-ink);
+  background: #2c1c15;
+  scroll-margin-top: var(--header-height);
+  overflow: clip;
+}
+
+.spatial-work[data-spatial="true"]::after {
+  content: "";
+  display: block;
+  height: 200svh;
+}
+
+.spatial-stage {
+  position: relative;
+  --half-width: clamp(255px, 30vw, 420px);
+  --ceiling: clamp(190px, 34svh, 310px);
+  --floor: clamp(145px, 27svh, 222px);
+  --door-height: clamp(240px, 44svh, 365px);
+  --opening-half: calc(var(--door-height) * .295 + 5px);
+  --room-depth: calc(var(--end-wall) + 610px);
+  --camera-perspective: 410px;
+}
+
+[data-spatial="true"] .spatial-stage {
+  position: sticky;
+  top: var(--header-height);
+  height: calc(100svh - var(--header-height));
+  min-height: 430px;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  isolation: isolate;
+  background: radial-gradient(ellipse at 50% 46%, #6d5140, #34231d 53%, #211510 90%);
+}
+
+.spatial-heading, .spatial-hud {
+  position: relative;
+  z-index: 2;
+}
+
+.spatial-heading {
+  padding-block: clamp(20px, 4svh, 42px) 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 20px;
+  pointer-events: none;
+}
+
+.spatial-feature .kicker { color: var(--corridor-glow); }
+.spatial-heading h1 {
+  font-size: clamp(2.35rem, 5.7vw, 6.6rem);
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 650;
+  line-height: .93;
+  letter-spacing: -.052em;
+  text-shadow: 0 2px 24px #24150c, 0 1px 3px #180e09;
+}
+
+#gallery-help { color: var(--corridor-muted); font-size: .88rem; padding-bottom: 3px; }
+[data-spatial="true"] .spatial-scene {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  touch-action: pan-y pinch-zoom;
+}
+
+[data-spatial="true"] .spatial-scene::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, #25160fcf 0%, #25160f7d 17%, transparent 30%, transparent 67%, #251610a6 86%, #251610f0 100%),
+    radial-gradient(ellipse at center, transparent 48%, #2e1b1233 82%, #2e1b1266 100%);
+}
+
+[data-spatial="true"] .spatial-lens,
+[data-spatial="true"] .spatial-perspective {
+  position: absolute;
+  inset: 0;
+}
+[data-spatial="true"] .spatial-perspective {
+  perspective: var(--camera-perspective);
+  perspective-origin: 50% 47%;
+}
+[data-spatial="true"] .spatial-world {
+  position: absolute;
+  left: 50%;
+  top: 47%;
+  transform-style: preserve-3d;
+  /* Turn around the perspective eye so nearby walls stay behind the viewer. */
+  transform: translateZ(var(--camera-perspective)) translateZ(-160px);
+}
+
+.room-surface, .room-rib { position: absolute; transform-origin: top left; pointer-events: none; }
+.room-floor, .room-ceiling, .room-end, .room-rib { width: calc(var(--half-width) * 2); left: calc(var(--half-width) * -1); }
+.room-floor, .room-ceiling { height: var(--room-depth); transform: translateZ(610px) rotateX(-90deg); }
+.room-floor {
+  top: var(--floor);
+  background:
+    linear-gradient(90deg, #36211785, transparent 22% 78%, #36211785),
+    var(--corridor-runner) center top / 37% auto repeat-y,
+    repeating-linear-gradient(0deg, #5e433665 0 1px, #eed3a64d 1px 2px, transparent 2px 116px),
+    repeating-linear-gradient(90deg, #63473a61 0 1px, #e4c4993d 1px 2px, transparent 2px 116px),
+    linear-gradient(90deg, #87705b, #b49a77 50%, #876a55);
+}
+.room-ceiling {
+  top: calc(var(--ceiling) * -1);
+  background:
+    linear-gradient(90deg, #2b180f98, #29170c19 50%, #2b180f98),
+    var(--corridor-timber) center top / 100% 394px repeat-y,
+    #593821;
+}
+.room-left, .room-right {
+  top: calc(var(--ceiling) * -1);
+  height: calc(var(--floor) + var(--ceiling));
+  width: calc(var(--wall-end) - var(--wall-start));
+  transform: translateZ(calc(var(--wall-start) * -1)) rotateY(90deg);
+  background:
+    linear-gradient(180deg, #3720169c, #623c2021 29%, transparent 53%, #2b1d1445 91%, #2b1d148b),
+    linear-gradient(180deg, transparent 71%, #60412c 71% 72%, #d7ac71 72% 72.6%, transparent 72.6% 98.3%, #583727 98.3%),
+    var(--corridor-koshin) left bottom / auto 28% repeat-x,
+    var(--corridor-ganch) left top / 345px 80% repeat-x,
+    #d2b58c;
+}
+.room-left { left: calc(var(--half-width) * -1); }
+.room-right { left: var(--half-width); }
+.room-lintel {
+  height: calc(var(--floor) + var(--ceiling) - var(--door-height));
+  background:
+    linear-gradient(180deg, #382116a0, transparent 68%, #543926 94% 100%),
+    var(--corridor-ganch) left top / 345px auto repeat-x,
+    #c8aa81;
+}
+.room-end {
+  top: calc(var(--ceiling) * -1);
+  height: calc(var(--floor) + var(--ceiling));
+  transform: translateZ(calc(var(--end-wall) * -1));
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(ellipse at 50% 39%, #ffe2ad16 24%, #291a117a 100%),
+    linear-gradient(180deg, transparent 72%, #b58c5e 72% 73%, transparent 73% 98%, #533727 98%),
+    var(--corridor-koshin) center bottom / auto 27% repeat-x,
+    var(--corridor-ganch) center top / 365px 80% repeat-x,
+    #c6a77f;
+}
+.room-end::before {
+  content: "";
+  position: absolute;
+  inset: 8% 15% 10%;
+  border: 4px double #a976489e;
+  border-radius: 50% 50% 0 0 / 32% 32% 0 0;
+  background: #e7be7c26;
+  box-shadow: inset 0 0 38px #4d322a61;
+}
+.corridor-portrait {
+  position: relative;
+  width: clamp(248px, 27vw, 290px);
+  aspect-ratio: 1;
+  margin: 0;
+  padding: 6px;
+  border: 7px solid #61412d;
+  background: #e5d1aa;
+  box-shadow: 0 0 0 1px #251a17, 0 0 0 3px #d4ac757c, 0 16px 26px #2d1a15a3, inset 0 0 0 1px #faf0d6;
+}
+.corridor-portrait img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.static-corridor-end {
+  display: grid;
+  place-items: center;
+  padding: 32px var(--gutter) 42px;
+  background:
+    radial-gradient(ellipse at center, transparent 25%, #251811b1),
+    var(--corridor-koshin) center bottom / auto 27% repeat-x,
+    var(--corridor-ganch) center top / 365px auto repeat,
+    #88684e;
+}
+.static-corridor-end .corridor-portrait {
+  width: min(100%, 250px);
+}
+
+.room-rib {
+  left: calc(5px - var(--half-width));
+  top: calc(6px - var(--ceiling));
+  width: calc(var(--half-width) * 2 - 10px);
+  height: calc(var(--floor) + var(--ceiling) - 6px);
+  transform: translateZ(var(--rib-z));
+  border: solid #573522;
+  border-width: 13px 8px 0;
+  border-radius: 12px 12px 0 0;
+  box-shadow: inset 0 2px 0 #b58253, 0 -3px 8px #24150e8c;
+}
+.room-rib span {
+  position: absolute;
+  top: -11px;
+  left: 0;
+  right: 0;
+  height: 9px;
+  background: var(--corridor-timber) center / 170px 40px repeat-x #694323;
+}
+.room-rib::before, .room-rib::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  width: clamp(28px, 4vw, 55px);
+  height: clamp(30px, 5vw, 61px);
+  background: var(--corridor-timber) left top / 145px auto #694323;
+  clip-path: polygon(0 0, 100% 0, 56% 24%, 28% 56%, 0 100%);
+}
+.room-rib::before { left: 0; }
+.room-rib::after { right: 0; scale: -1 1; }
+.room-door-light {
+  --spill-width: calc(var(--door-height) * .76);
+  --spill-reach: .52;
+  --spill-spread: .96;
+  position: absolute;
+  top: calc(var(--floor) - 1px);
+  left: calc((var(--half-width) - 12px) * var(--door-side) - var(--spill-width) / 2);
+  width: var(--spill-width);
+  height: clamp(100px, 22svh, 190px);
+  pointer-events: none;
+  transform-origin: center top;
+  transform: translateZ(var(--door-z)) rotateY(calc(-90deg * var(--door-side)))
+    rotateX(90deg) scale(var(--spill-spread), var(--spill-reach));
+  background:
+    radial-gradient(ellipse 40% 29% at 50% 0%, #ffe3ac94, #efa75b47 43%, transparent 100%),
+    radial-gradient(ellipse 53% 98% at 50% 0%, #ffc37a67, #dc954b39 39%, #a76b290f 70%, transparent 100%);
+  opacity: .74;
+  transition: transform .56s ease, opacity .38s ease;
+}
+.room-door-light[data-open="true"] { --spill-reach: 1; --spill-spread: 1.14; opacity: 1; }
+
+.door-stop { position: relative; display: grid; justify-items: center; min-width: 0; }
+[data-spatial="true"] .door-stop {
+  position: absolute;
+  left: calc((var(--half-width) - 10px) * var(--door-side) - var(--door-height) * .295);
+  top: calc(var(--floor) - var(--door-height));
+  width: calc(var(--door-height) * .59);
+  height: var(--door-height);
+  transform: translateZ(var(--door-z)) rotateY(var(--door-turn));
+  pointer-events: none;
+}
+[data-spatial="true"] .door-stop.current { pointer-events: auto; }
+[data-spatial="true"] .portal {
+  --frame-shadow: color-mix(in srgb, var(--project-accent) 25%, transparent);
+  box-shadow: inset 0 0 0 2px #0009, 0 0 0 5px #4b3022, 0 0 0 6px #c19a6494, 0 8px 24px #48281b5e, 0 0 18px var(--frame-shadow);
+}
+.spatial-work .portal { outline: 1px solid #c59c6d; outline-offset: 5px; }
+[data-spatial="true"] .portal::after {
+  top: auto;
+  left: 0;
+  bottom: 0;
+  z-index: 1;
+  width: 100%;
+  height: 3px;
+  filter: none;
+  transform: none;
+  pointer-events: none;
+  background: linear-gradient(90deg, #d29b534d, #ffe6b1 18%, #fff4d0 54%, #f1b46ccc);
+  box-shadow: 0 1px 6px #ffc47bc9;
+  transition: opacity .33s ease;
+}
+[data-spatial="true"] .door-leaf { bottom: 3px; }
+[data-spatial="true"] .is-opening .portal::after { opacity: .64; }
+
+.spatial-hud {
+  grid-row: 3;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 12px 20px;
+  align-items: end;
+  padding-block: 12px 24px;
+  pointer-events: none;
+}
+.spatial-feature .kicker { color: var(--project-accent); }
+.spatial-feature h2 { margin-top: 4px; font-weight: 620; font-size: clamp(1.35rem, 3vw, 2.7rem); line-height: 1.03; letter-spacing: -.05em; }
+.spatial-caption { color: var(--corridor-muted); font-size: .88rem; margin-top: 4px; }
+.spatial-controls { display: flex; align-items: center; gap: 15px; pointer-events: auto; }
+.spatial-open {
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 3px;
+  color: #131a16;
+  background: var(--corridor-glow);
+  font-size: .85rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.spatial-open:hover { background: #ffe4b4; }
+.spatial-open span { padding-left: 4px; }
+.spatial-controls .gallery-arrow { color: var(--corridor-ink); border-color: #c9a674; }
+.spatial-controls .gallery-arrow:not(:disabled):hover { color: #261810; background: var(--corridor-glow); }
+.spatial-work :focus-visible { outline-color: var(--corridor-glow); }
+.spatial-progress { grid-column: 1 / -1; height: 2px; background: #ebc49347; }
+.spatial-progress span { display: block; height: 100%; background: var(--corridor-glow); transform: scaleX(0); transform-origin: left; box-shadow: 0 0 9px #f6ca8b80; }
+
+[data-spatial="false"] .spatial-world {
+  --static-card: min(74vw, 350px);
+  position: relative;
+  display: flex;
+  gap: 24px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline-start: var(--gutter);
+  padding: 24px var(--gutter);
+}
+[data-spatial="false"] .spatial-world::after { content: ""; flex: 0 0 max(0px, calc(100% - var(--static-card) - 24px)); }
+[data-spatial="false"] .door-stop { flex: 0 0 var(--static-card); gap: 12px; scroll-snap-align: start; }
+[data-spatial="false"] .spatial-progress { display: none; }
+
+@media (max-width: 760px) {
+  .spatial-work {
+    --corridor-ganch: url("/corridor/ganch-mobile.webp");
+    --corridor-koshin: url("/corridor/koshin-mobile.webp");
+    --corridor-runner: url("/corridor/runner-mobile.webp");
+    --corridor-timber: url("/corridor/timber-mobile.webp");
+  }
+  .spatial-stage {
+    --half-width: clamp(175px, 56vw, 270px);
+    --floor: clamp(112px, 19svh, 168px);
+    --ceiling: clamp(151px, 28svh, 235px);
+    --door-height: clamp(205px, 34svh, 290px);
+    --camera-perspective: 235px;
+  }
+  [data-spatial="true"] .spatial-perspective { perspective-origin: 50% 46%; }
+  [data-spatial="true"] .spatial-world { top: 46%; }
+  .spatial-heading { display: block; padding-top: 21px; }
+  .spatial-heading h1 { font-size: clamp(2.1rem, 9vw, 4.5rem); }
+  #gallery-help { margin-top: 7px; font-size: .78rem; }
+  .spatial-hud { gap: 9px 7px; align-items: start; padding-bottom: 16px; }
+  .spatial-feature { grid-column: 1 / -1; }
+  .spatial-feature h2 { font-size: clamp(1.45rem, 6vw, 2rem); }
+  .spatial-caption { font-size: .81rem; }
+  .spatial-controls { grid-column: 1 / -1; width: 100%; justify-content: space-between; gap: 8px; }
+  .spatial-controls .gallery-controls { gap: 3px; }
+  .spatial-controls .gallery-arrow { width: 36px; height: 36px; }
+  .spatial-controls .gallery-dots button { width: 24px; }
+  .spatial-controls .gallery-dots button[aria-current] span { width: 15px; }
+}
+
+.door-target { position: absolute; z-index: 3; inset: 0; border-radius: 2px; }
+.door-target:focus-visible { outline: 3px solid var(--corridor-glow); outline-offset: 6px; }
+.spatial-heading h1:focus-visible { outline-color: var(--corridor-glow); }
+.portal-room {
+  display: block;
+  padding: 0;
+  overflow: hidden;
+}
+.portal-room > img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: var(--interior-detail, 50%) center; }
+.portal-room-overlay { position: absolute; inset: 0; }
+.door-stop[data-room="about"] {
+  --frame: #5d3b29;
+  --hardware: linear-gradient(#fae2a9, #906135);
+  --door-art: url("/rooms/about-door.webp");
+}
+.door-stop[data-room="skills"] {
+  --frame: #314c44;
+  --hardware: linear-gradient(#f4dcaa, #87623a);
+  --door-art: url("/rooms/skills-door.webp");
+}
+.door-stop[data-room="commissions"] {
+  --frame: #563931;
+  --hardware: linear-gradient(#f0d6a4, #875636);
+  --door-art: url("/rooms/commissions-door.webp");
+}
+.door-stop:is([data-room="about"], [data-room="skills"], [data-room="commissions"]) .door-leaf {
+  background: #845637;
+}
+.door-stop[data-load-images="true"] .door-leaf {
+  background-image: var(--door-art);
+  background-size: 100% 100%;
+}
+.door-stop:is([data-room="about"], [data-room="skills"], [data-room="commissions"]) .door-panel { display: none; }
+.portal-room::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  box-shadow: inset 0 0 17px #2c1d2180, inset 0 -2px 6px #ffd5999e;
+  pointer-events: none;
+}
+[data-spatial="true"] .door-leaf { transform-origin: right center; backface-visibility: visible; }
+[data-spatial="true"] .door-hinge { left: auto; right: -2px; }
+[data-spatial="true"] .door-handle { right: auto; left: 6%; }
+[data-spatial="true"] .door-handle::before { right: auto; left: 0; }
+[data-spatial="true"] .door-handle::after { right: auto; left: 12%; }
+[data-spatial="true"] .is-opening .door-leaf { transform: rotateY(105deg); transition-duration: .66s; }
+
+/* An open room covers the corridor, so the browser can skip painting its 3D surfaces. */
+[data-spatial="true"] .spatial-scene[inert] { visibility: hidden; }
+
+@media (max-width: 760px), (pointer: coarse) {
+  .bench-edge-back, .bench-support-back, .plant-image { filter: none; }
+}

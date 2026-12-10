@@ -1,0 +1,314 @@
+.entrance {
+  position: relative;
+  isolation: isolate;
+  container-type: size;
+  display: grid;
+  align-content: start;
+  justify-items: center;
+  min-height: 520px;
+  height: 100svh;
+  overflow: hidden;
+  background: #24150f;
+  color: #fff3db;
+}
+
+.entrance-world, .entrance-veil { position: absolute; inset: 0; pointer-events: none; }
+.entrance-world {
+  background:
+    radial-gradient(ellipse at 50% 63%, #815241, transparent 68%),
+    linear-gradient(#21130d 10%, #382418 54%, #20130e);
+}
+
+.entrance-world::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, #170d09c7 0%, #1b0e0970 15%, transparent 37%, transparent 75%, #1a100abd 100%),
+    radial-gradient(ellipse at 50% 52%, transparent 32%, #1e100861 82%, #140a07af 100%);
+}
+
+.entrance-set {
+  --set-ratio: calc(1672 / 941);
+  --set-width: clamp(calc(100cqh * var(--set-ratio)), 100cqw, 215cqh);
+  --set-height: calc(var(--set-width) / var(--set-ratio));
+  --portal-left: 37%;
+  --portal-top: 43%;
+  --portal-width: 26%;
+  --portal-height: 43.7%;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--set-width);
+  height: var(--set-height);
+  translate: -50% -50%;
+  transform-origin: 50% 64%;
+}
+
+.entrance-architecture { display: block; width: 100%; height: 100%; }
+
+.entrance-lantern {
+  position: absolute;
+  top: 36.7%;
+  left: 20.9%;
+  width: 16%;
+  height: 34%;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, #ffc86846, #ea8c271b 36%, transparent 72%);
+  opacity: .4;
+  animation: lantern-welcome 2.5s .55s ease-out both;
+}
+
+.entrance-lantern-right { left: 79.4%; animation-delay: .7s; }
+
+.entrance-frame {
+  position: absolute;
+  inset: var(--portal-top) auto auto var(--portal-left);
+  width: var(--portal-width);
+  height: var(--portal-height);
+  perspective: 850px;
+  perspective-origin: 50% 55%;
+}
+
+.entrance-leaf {
+  position: absolute;
+  inset: 0 50% 1px 0;
+  border: 1px solid #412718;
+  background: linear-gradient(95deg, #25130765, transparent 50%, #25130735);
+  box-shadow: inset 0 0 14px 3px #1b0e08a8, 2px 0 2px #170a05;
+  transform-origin: left center;
+  backface-visibility: hidden;
+  transition: transform .98s .12s cubic-bezier(.3,.7,.22,1);
+}
+
+.entrance-leaf::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: #764723 url('/rooms/about-door.webp') center / 100% 100%;
+}
+
+.entrance-leaf-right { inset: 0 0 1px 50%; transform-origin: right center; }
+.entrance-leaf-right::before { scale: -1 1; }
+
+.entrance-leaf i {
+  position: absolute;
+  inset: 47% 7% auto auto;
+  width: 11%;
+  max-width: 25px;
+  aspect-ratio: .81;
+  border: clamp(1px, .26cqh, 3px) solid #b9864b;
+  border-top-color: #684020;
+  border-left-color: #deb279;
+  border-radius: 50%;
+  background: linear-gradient(130deg, #31190f80, transparent 55%);
+  box-shadow: 1px 3px 4px #251007cf;
+}
+.entrance-leaf i::before {
+  content: '';
+  position: absolute;
+  top: -25%;
+  left: 50%;
+  width: 53%;
+  aspect-ratio: 1.4;
+  translate: -50%;
+  border-radius: 2px;
+  background: linear-gradient(#e5b77c, #80502e);
+}
+.entrance-leaf-right i { inset-inline: 7% auto; }
+
+.entrance-threshold {
+  position: absolute;
+  inset: auto 3% -1px;
+  height: 2px;
+  border-radius: 50%;
+  background: #ffdb93;
+  box-shadow: 0 0 10px 2px #f9ad4eb3;
+  opacity: .38;
+  transition: opacity .45s, box-shadow .45s;
+}
+
+.entrance-threshold::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  inset-inline: -27%;
+  height: calc(var(--set-height) * .148);
+  background: radial-gradient(ellipse 44% 72% at 50% 0%, #ffe3a269, #f5a42926 48%, transparent);
+}
+
+.entrance:has(.entrance-actions button:is(:hover, :focus-visible)) .entrance-threshold,
+.entrance[data-entering="true"] .entrance-threshold { opacity: .92; }
+
+.entrance-guide {
+  --guide-size: calc(var(--set-height) * .317);
+  position: absolute;
+  top: calc(var(--portal-top) + var(--portal-height) + 1.1%);
+  left: 50%;
+  width: var(--guide-size);
+  aspect-ratio: 1;
+  translate: -50% -96%;
+}
+
+.entrance-guide-walker,
+.entrance-guide-body,
+.entrance-guide-sprite { position: absolute; inset: 0; transform-origin: 50% 95%; }
+
+.entrance-guide-walker {
+  transform: translate3d(0, 0, 0);
+  transition: transform 1.47s cubic-bezier(.27,.55,.39,1), opacity .31s;
+}
+
+@starting-style {
+  .entrance-guide-walker {
+    transform: translate3d(-47%, 17%, 0) scale(1.13);
+  }
+}
+
+.entrance-guide-body {
+  filter: drop-shadow(5px 4px 4px #22100999);
+  animation: guide-settle 2.35s 1.46s ease-in-out both;
+}
+
+.entrance-guide-sprite {
+  background: url('/entrance/guide.webp') 0 0 / 300% 200% no-repeat;
+  animation: guide-steps 1.47s steps(1, end) both;
+}
+
+.entrance-guide-shadow {
+  position: absolute;
+  left: 50%;
+  bottom: 1.2%;
+  width: 43%;
+  height: 7%;
+  translate: -48% 20%;
+  background: radial-gradient(ellipse, #1c0a08d8, #24130b5c 56%, transparent 73%);
+}
+
+.entrance-heading, .entrance-actions { z-index: 1; text-align: center; padding-inline: 18px; }
+.entrance-heading { margin-top: clamp(30px, 5.6svh, 66px); }
+
+.entrance-languages {
+  --header-brass: #f8d9a8;
+  --header-border: #c89d679e;
+  position: absolute;
+  z-index: 2;
+  inset: 16px var(--gutter) auto auto;
+}
+.entrance-languages .language-switch { background: #2b1b13ea; }
+
+.entrance-heading p {
+  color: #f6d8ae;
+  font-size: clamp(.63rem, 2.1vw, .78rem);
+  text-shadow: 0 2px 12px #1d0d05;
+}
+.entrance-heading p span { margin-inline: .25em; }
+.entrance h1 {
+  font: 400 clamp(3.25rem, min(7.2vw, 14svh), 7.25rem)/.96 Georgia, serif;
+  letter-spacing: -.067em;
+  margin-top: .15em;
+  text-wrap: balance;
+  text-shadow: 0 4px 13px #20100bd9, 0 10px 34px #1f100ac9;
+  animation: welcome-title .8s .08s both cubic-bezier(.2,.75,.3,1);
+}
+
+.entrance-actions { position: absolute; bottom: clamp(20px, 4.2svh, 48px); }
+
+.entrance-actions button {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 54px;
+  padding: 0 17px 0 20px;
+  border: 1px solid #deb47d;
+  border-radius: 5px;
+  color: #fff0d5;
+  background: linear-gradient(145deg, #325647, #1b342a 75%);
+  font-weight: 650;
+  box-shadow: inset 0 0 0 3px #1a2c24, 0 7px 28px #1d0d08bd;
+  transition: background-color .2s, border-color .2s, transform .22s;
+}
+.entrance-actions button span {
+  display: grid;
+  width: 27px;
+  aspect-ratio: 1;
+  place-items: center;
+  border: 1px solid #d5b17a77;
+  border-radius: 50%;
+  color: #f6d19b;
+  transition: transform .22s;
+}
+.entrance-actions button:not(:disabled):is(:hover, :focus-visible) { border-color: #fff0bf; transform: translateY(-2px); }
+.entrance-actions button:not(:disabled):is(:hover, :focus-visible) span { transform: translateX(3px); }
+.entrance-actions button:focus-visible { outline-color: #fff3ca; }
+
+.entrance-veil { z-index: 3; background: #2b1b13; opacity: 0; }
+.entrance[data-entering="true"] :is(.entrance-heading, .entrance-actions, .entrance-languages) { animation: welcome-exit .4s both; }
+.entrance[data-entering="true"] .entrance-leaf-left { transform: rotateY(98deg); }
+.entrance[data-entering="true"] .entrance-leaf-right { transform: rotateY(-98deg); }
+.entrance[data-entering="true"] .entrance-guide-walker {
+  opacity: 0;
+  transform: translate3d(0, -55%, 0) scale(.55);
+  transition: transform 1.36s .15s cubic-bezier(.42,.22,.48,1), opacity .38s 1.18s;
+}
+.entrance[data-entering="true"] .entrance-guide-body { animation: none; }
+.entrance[data-entering="true"] .entrance-guide-sprite { animation: guide-steps-through 1.19s .21s steps(1, end) both; }
+.entrance[data-entering="true"] .entrance-set { animation: welcome-camera 1.3s .53s cubic-bezier(.49,.06,.27,1) both; }
+.entrance[data-entering="true"] .entrance-veil { animation: welcome-veil 390ms calc(var(--entrance-duration) - 420ms) both; }
+
+@keyframes welcome-title { from { opacity: 0; transform: translateY(12px); } }
+@keyframes welcome-exit { to { opacity: 0; transform: translateY(-9px); } }
+@keyframes lantern-welcome { 0%, 100% { opacity: .4; } 45% { opacity: .94; } }
+@keyframes guide-settle { 0%, 100% { transform: none; } 28% { transform: rotate(-1deg) scaleY(.987); } 76% { transform: rotate(.7deg); } }
+@keyframes guide-steps {
+  0%, 100% { background-position: 0 0; }
+  16% { background-position: 50% 0; }
+  32% { background-position: 100% 100%; }
+  48% { background-position: 100% 0; }
+  65% { background-position: 0 100%; }
+  82% { background-position: 50% 100%; }
+  92% { background-position: 0 0; }
+}
+@keyframes guide-steps-through {
+  0%, 100% { background-position: 0 0; }
+  14%, 60% { background-position: 50% 0; }
+  27%, 72% { background-position: 100% 100%; }
+  38%, 85% { background-position: 100% 0; }
+  49%, 95% { background-position: 0 100%; }
+}
+@keyframes welcome-camera { to { transform: scale(4.25); } }
+@keyframes welcome-veil { to { opacity: 1; } }
+
+@media (min-aspect-ratio: 43/20) {
+  .entrance-set { mask-image: linear-gradient(90deg, transparent, #000 9% 91%, transparent); }
+}
+
+@media (max-width: 650px) {
+  .entrance-heading { margin-top: clamp(69px, 10.5svh, 98px); }
+  .entrance h1 { font-size: clamp(2.5rem, 11.1vw, 4.75rem); }
+  .entrance-set {
+    --set-width: min(168cqw, 137cqh);
+    --set-height: clamp(325px, 64cqh, 550px);
+    top: calc(79cqh - var(--set-height) * .867);
+    translate: -50% 0;
+    mask-image: linear-gradient(180deg, transparent, #000 14% 91%, transparent);
+  }
+  .entrance-world {
+    background:
+      linear-gradient(180deg, #1b100ce8 4%, #3320163b 50%, #23150fa6 79%, #1b100ce6),
+      url('/corridor/timber.webp') center / 650px auto #352115;
+  }
+  .entrance-world::after {
+    background:
+      linear-gradient(180deg, #170d0933, transparent 39% 75%, #1a100aba 100%),
+      radial-gradient(ellipse at 50% 52%, transparent 37%, #1d100849 100%);
+  }
+  .entrance-languages { inset-block-start: 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .entrance :is(.entrance-guide-walker, .entrance-guide-body, .entrance-guide-sprite, .entrance-lantern, h1) { animation: none; transition: none; }
+}
+
